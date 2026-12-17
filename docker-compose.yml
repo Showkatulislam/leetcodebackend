@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: lc
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: saikat2324
+      POSTGRES_DB: auth_rbac
+    ports:
+      - '5435:5432'
+    volumes:
+      - auth_rbac_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d auth_rbac']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  auth_rbac_postgres_data:
